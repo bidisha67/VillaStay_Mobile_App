@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'pages/splash_screen.dart';
+import 'theme/app_theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -7,16 +8,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Villa Stay',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
-      ),
+      theme: appTheme,
       home: const SplashScreen(),
     );
   }
 }
 
-
+// Opens a new page. The user can still go back.
 void goTo(BuildContext context, Widget page) {
   Navigator.push(
     context,
@@ -24,7 +24,7 @@ void goTo(BuildContext context, Widget page) {
   );
 }
 
-
+// Opens a new page and removes all the old ones.
 void goToReplace(BuildContext context, Widget page) {
   Navigator.pushAndRemoveUntil(
     context,
