@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../app.dart';
+import '../theme/app_theme.dart';
 import 'onboarding_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,27 +14,29 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-  
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) goToReplace(context, const OnboardingPage());
-    });
+    _openNextPage();
+  }
+
+  Future<void> _openNextPage() async {
+    await Future.delayed(const Duration(seconds: 2));
+    // Stop if this screen was closed while waiting.
+    if (!mounted) return;
+    goToReplace(context, const OnboardingPage());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
+      backgroundColor: AppColors.lightPink,
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/image/villa_stay.jpg', width: 120),
-            const SizedBox(height: 20),
-            const Text(
-              'Villa Stay',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 30),
-            const CircularProgressIndicator(),
+            Icon(Icons.villa_outlined, size: 80, color: AppColors.darkPink),
+            SizedBox(height: 16),
+            Text('Villa Stay', style: AppText.title),
+            SizedBox(height: 6),
+            Text('Find your perfect getaway', style: AppText.body),
           ],
         ),
       ),
